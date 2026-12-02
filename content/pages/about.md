@@ -8,7 +8,7 @@ description: "What this site is, who publishes it, how articles are researched a
 
 ## What we publish
 
-- **Explainers:** plain-English guides to a specific law, bill or regulator statement.
+- **Explainers:** guides to a specific law, bill or regulator statement.
 - **Country trackers:** one page per country with status, key dates and a dated change log.
 - **Comparisons and a glossary:** how the same question (who may issue, what reserves, whether interest is allowed) is answered in different places.
 

@@ -1,6 +1,6 @@
 ---
 title: "Korea's Digital Asset Framework Bill: What It Says and What Happens Next"
-description: "A plain-English guide to the Financial Services Commission's digital asset bill, the 'Digital Asset Basic Act': licensing, won stablecoins, the 20% exchange ownership cap, and where it stands in the National Assembly."
+description: "A guide to the Financial Services Commission's digital asset bill, the 'Digital Asset Basic Act': licensing, won stablecoins, the 20% exchange ownership cap, and where it stands in the National Assembly."
 slug: korea-digital-asset-framework-bill-explained
 date: 2026-12-02
 updated: 2026-12-02

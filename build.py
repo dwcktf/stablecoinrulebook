@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for Stablecoin Rulebook.
 Usage: pip install -r requirements.txt && python build.py   ->  writes ./public
-No external requests: system fonts only, self-made inline SVG mark and favicon.
+No external requests: system fonts only, self-made favicon.
 """
 import html, json, re, shutil, datetime as dt
 from pathlib import Path
@@ -48,23 +48,20 @@ POST_STATUS = {
     'clarity-act-status-senate-vote-3-january-2027': 'proposed',
 }
 
-# Self-made mark: a ruled page (rounded square with three rule lines and a margin line). No third-party artwork.
-MARK = ('<svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">'
-        '<rect width="32" height="32" rx="7" fill="#0f5257"/>'
-        '<rect x="9" y="8" width="2.5" height="16" rx="1" fill="#e8b04a"/>'
-        '<rect x="14" y="9" width="10" height="2.5" rx="1.25" fill="#fff"/>'
-        '<rect x="14" y="14.75" width="10" height="2.5" rx="1.25" fill="#fff"/>'
-        '<rect x="14" y="20.5" width="6.5" height="2.5" rx="1.25" fill="#fff"/></svg>')
+# Favicon: self-made, a plain ink-red square with two white rule lines. No wordmark icon in the page.
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-           '<rect width="32" height="32" rx="7" fill="#0f5257"/>'
-           '<rect x="9" y="8" width="2.5" height="16" rx="1" fill="#e8b04a"/>'
-           '<rect x="14" y="9" width="10" height="2.5" rx="1.25" fill="#fff"/>'
-           '<rect x="14" y="14.75" width="10" height="2.5" rx="1.25" fill="#fff"/>'
-           '<rect x="14" y="20.5" width="6.5" height="2.5" rx="1.25" fill="#fff"/></svg>\n')
+           '<rect width="32" height="32" fill="#7b2230"/>'
+           '<rect x="7" y="11" width="18" height="2.5" fill="#fbf9f4"/>'
+           '<rect x="7" y="18.5" width="18" height="2.5" fill="#fbf9f4"/></svg>\n')
 
 
-def badge(key):
-    return f'<span class="badge b-{key}">{BADGES[key]}</span>' if key else ''
+def status(key):
+    return f'<span class="status s-{key}">{BADGES[key]}</span>' if key else ''
+
+
+def country_updated(posts, key):
+    ups = [p['updated'] for p in posts if p.get('country') == key]
+    return max(ups) if ups else None
 
 
 def parse(path):
@@ -113,7 +110,7 @@ def nav_link(href, label, current):
     return f'<a href="{href}"{cur}>{label}</a>'
 
 
-def page(title, desc, path, body, kind='website', extra_head='', body_class=''):
+def page(title, desc, path, body, kind='website', extra_head='', body_class='', updated=None):
     url = SITE + path
     full_title = title if title == NAME else f'{title} | {NAME}'
     section = '/' if path == '/' else ('/countries/' if path.startswith('/countries/') else
@@ -121,7 +118,8 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class=''):
               '/about/' if path.startswith('/about/') else '')
     nav = ''.join(nav_link(h, l, section) for h, l in
                   [('/', 'Home'), ('/countries/', 'Countries'), ('/stablecoin-rules-compared/', 'Compare'), ('/about/', 'About')])
-    return f'''<!doctype html>
+    upd = f'Last updated <time datetime="{updated}">{nice_date(updated)}</time>' if updated else ''
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -129,7 +127,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class=''):
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0f5257">
+<meta name="theme-color" content="#fbf9f4">
 <meta property="og:type" content="{kind}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -141,9 +139,11 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class=''):
 {extra_head}</head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="/" aria-label="{NAME} home">{MARK}<span class="word">Stablecoin<b>Rulebook</b></span></a>
+<header class="masthead">
+  <div class="wrap">
+    <p class="strap"><span>Published by {PUBLISHER}</span><span>{upd}</span></p>
+    <p class="title"><a href="/" aria-label="{NAME}, home">Stablecoin Rulebook</a></p>
+    <p class="sub">Stablecoin and crypto rules, country by country, from official sources</p>
     <nav aria-label="Main">{nav}</nav>
   </div>
 </header>
@@ -152,22 +152,15 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class=''):
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <p class="foot-brand">{MARK}<span class="word">Stablecoin<b>Rulebook</b></span></p>
-        <p>{esc(TAGLINE)}</p>
-      </div>
-      <div>
-        <p><strong>Disclosure.</strong> Published by {PUBLISHER}. {DISCLOSURE} Information only, not legal, tax or investment advice. No affiliate links, no ads, no tracking.</p>
-      </div>
-    </div>
-    <p class="foot-links"><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a><a href="/about/">About</a><a href="/rss.xml">RSS</a></p>
+    <p class="foot-title">Stablecoin Rulebook</p>
+    <p class="disc"><strong>Disclosure.</strong> Published by {PUBLISHER}. {DISCLOSURE} Information only; not legal, tax or investment advice. There are no affiliate links, ads or tracking on this site.</p>
+    <p class="foot-links"><a href="/disclaimer/">Disclaimer</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a></p>
     <p class="copy">© {YEAR} {PUBLISHER}</p>
   </div>
 </footer>
 </body>
 </html>
-'''
+"""
 
 
 def write(path, content):
@@ -176,27 +169,29 @@ def write(path, content):
     p.write_text(content, encoding='utf-8')
 
 
-def post_cards(posts):
+def article_list(posts):
     items = []
     for p in posts:
         items.append(
-            f'<li class="card"><div class="card-top">{badge(POST_STATUS.get(p["slug"]))}'
-            f'<span class="kicker">{esc(p.get("country", ""))}</span></div>'
-            f'<h3><a href="/{p["slug"]}/">{esc(p["title"])}</a></h3>'
+            f'<li><time class="when" datetime="{p["updated"]}">{nice_date(p["updated"])}</time>'
+            f'<div class="what"><h3><a href="/{p["slug"]}/">{esc(p["title"])}</a></h3>'
             f'<p>{esc(p["description"])}</p>'
-            f'<p class="meta">Last checked <time datetime="{p["updated"]}">{nice_date(p["updated"])}</time></p></li>')
-    return '<ul class="cards">' + ''.join(items) + '</ul>'
+            f'<p class="tags">{esc(p.get("country", ""))} {status(POST_STATUS.get(p["slug"]))}</p></div></li>')
+    return '<ol class="articles">' + ''.join(items) + '</ol>'
 
 
-def country_board(available):
+def stand_table(posts, available):
     rows = []
     for slug, label, key, _ in COUNTRIES:
         if slug not in available:
             continue
         st, note = COUNTRY_STATUS[slug]
-        rows.append(f'<li class="ccard"><a href="/countries/{slug}/"><span class="cname">{esc(label)}</span>{badge(st)}'
-                    f'<span class="cnote">{esc(note)}</span></a></li>')
-    return '<ul class="board">' + ''.join(rows) + '</ul>'
+        upd = country_updated(posts, key)
+        rows.append(f'<tr><th scope="row" data-l="Jurisdiction"><a href="/countries/{slug}/">{esc(label)}</a></th>'
+                    f'<td data-l="Status">{status(st)}</td><td data-l="Summary">{esc(note)}</td>'
+                    f'<td data-l="Last checked" class="num"><time datetime="{upd}">{nice_date(upd)}</time></td></tr>')
+    return ('<div class="table-wrap"><table class="stand"><thead><tr><th>Jurisdiction</th><th>Status</th><th>Summary</th>'
+            '<th>Last checked</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
 
 
 def main():
@@ -218,6 +213,7 @@ def main():
     posts.sort(key=lambda p: (p['date'], p['order']), reverse=True)
     latest = max(p['updated'] for p in posts)
     urls = [('/', latest)]
+    pg = lambda *a, **k: page(*a, updated=latest, **k)
 
     for p in posts:
         art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'],
@@ -232,15 +228,14 @@ def main():
         crumb = (f'<a href="/countries/{cslug}/">{esc(country)}</a>' if cslug else
                  '<a href="/stablecoin-rules-compared/">Comparison</a>')
         body = (f'<article class="article{wide}">\n<header class="art-head wrap">'
-                f'<p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> {crumb}</p>'
-                f'<div class="art-badges">{badge(POST_STATUS.get(p["slug"]))}</div>'
+                f'<p class="kicker"><a href="/">Home</a> / {crumb} {status(POST_STATUS.get(p["slug"]))}</p>'
                 f'<h1>{esc(p["title"])}</h1>'
                 f'<p class="dek">{esc(p["description"])}</p>'
-                f'<p class="byline">By <strong>{PUBLISHER}</strong> · Published <time datetime="{p["date"]}">{nice_date(p["date"])}</time>'
-                f' · <span class="checked">Last checked <time datetime="{p["updated"]}">{nice_date(p["updated"])}</time></span></p>'
+                f'<p class="byline">By {PUBLISHER}. Published <time datetime="{p["date"]}">{nice_date(p["date"])}</time>. '
+                f'Last checked <time datetime="{p["updated"]}">{nice_date(p["updated"])}</time>.</p>'
                 f'</header>\n<div class="prose wrap">\n{md(p["body"])}\n'
                 f'<p class="disclosure"><strong>Disclosure.</strong> {PUBLISHER} publishes this site. {DISCLOSURE} See the <a href="/disclaimer/">disclaimer</a>.</p>\n</div>\n</article>')
-        write(f'/{p["slug"]}/', page(p['title'], p['description'], f'/{p["slug"]}/', body, 'article', ld))
+        write(f'/{p["slug"]}/', pg(p['title'], p['description'], f'/{p["slug"]}/', body, 'article', ld))
         urls.append((f'/{p["slug"]}/', p['updated']))
 
     for f in sorted((ROOT / 'content' / 'pages').glob('*.md')):
@@ -248,7 +243,7 @@ def main():
         slug = fm.get('slug', f.stem)
         b = (f'<article class="article"><header class="art-head wrap"><h1>{esc(fm["title"])}</h1></header>'
              f'<div class="prose wrap">{md(body)}</div></article>')
-        write(f'/{slug}/', page(fm['title'], fm.get('description', ''), f'/{slug}/', b))
+        write(f'/{slug}/', pg(fm['title'], fm.get('description', ''), f'/{slug}/', b))
         urls.append((f'/{slug}/', '2026-12-02'))
 
     available = []
@@ -260,41 +255,36 @@ def main():
         upd = max(p['updated'] for p in cp)
         st, note = COUNTRY_STATUS[slug]
         body = (f'<section class="page-head"><div class="wrap">'
-                f'<p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/countries/">Countries</a></p>'
+                f'<p class="kicker"><a href="/">Home</a> / <a href="/countries/">Countries</a></p>'
                 f'<h1>{esc(label)}</h1>'
-                f'<div class="status-panel"><div class="sp-row"><span class="sp-label">Status</span>{badge(st)}</div>'
-                f'<p class="sp-note">{esc(note)}</p>'
-                f'<dl class="sp-facts"><div><dt>Authorities covered</dt><dd>{esc(regulators)}</dd></div>'
-                f'<div><dt>Last checked</dt><dd><time datetime="{upd}">{nice_date(upd)}</time></dd></div>'
-                f'<div><dt>Explainers</dt><dd>{len(cp)}</dd></div></dl></div>'
+                f'<dl class="facts"><div><dt>Status</dt><dd>{status(st)} {esc(note)}</dd></div>'
+                f'<div><dt>Authorities covered</dt><dd>{esc(regulators)}</dd></div>'
+                f'<div><dt>Last checked</dt><dd><time datetime="{upd}">{nice_date(upd)}</time></dd></div></dl>'
                 f'</div></section>'
-                f'<section class="wrap section"><h2>Explainers</h2>{post_cards(cp)}'
-                f'<p class="more"><a href="/stablecoin-rules-compared/">Compare all six jurisdictions side by side →</a></p></section>')
+                f'<section class="wrap section"><h2 class="rule-h">Articles</h2>{article_list(cp)}'
+                f'<p class="more"><a href="/stablecoin-rules-compared/">Compare all six jurisdictions in one table</a></p></section>')
         desc = f'Stablecoin and crypto rules in {label}: status, regulators and dated explainers linked to official sources.'
-        write(f'/countries/{slug}/', page(f'{label}: stablecoin and crypto rules', desc, f'/countries/{slug}/', body))
+        write(f'/countries/{slug}/', pg(f'{label}: stablecoin and crypto rules', desc, f'/countries/{slug}/', body))
         urls.append((f'/countries/{slug}/', upd))
 
-    legend = ('<p class="legend"><span>Status key:</span> ' + ' '.join(badge(k) for k in BADGES) +
-              ' <span class="legend-note">Pending means a law is passed but its main rules have not started yet.</span></p>')
-    write('/countries/', page('Countries', 'Stablecoin and crypto rules by country, with the current status of each.', '/countries/',
-          f'<section class="page-head"><div class="wrap"><h1>Countries</h1><p class="dek">Where each jurisdiction stands, and our dated explainers for it.</p></div></section>'
-          f'<section class="wrap section">{legend}{country_board(available)}</section>'))
+    key_line = ('<p class="legend">Status key: ' + ' '.join(status(k) for k in BADGES) +
+                '. <em>Pending</em> means a law has passed but its main rules have not started yet.</p>')
+    write('/countries/', pg('Countries', 'Stablecoin and crypto rules by country, with the current status of each.', '/countries/',
+          f'<section class="page-head"><div class="wrap"><h1>Countries</h1><p class="dek">Where each jurisdiction stands, with a dated article for each.</p></div></section>'
+          f'<section class="wrap section">{stand_table(posts, available)}{key_line}</section>'))
     urls.append(('/countries/', latest))
 
-    home = (f'<section class="hero"><div class="wrap">'
-            f'<p class="eyebrow">Regulation tracker · Last checked {nice_date(latest)}</p>'
-            f'<h1>Stablecoin rules, country by country.</h1>'
-            f'<p class="dek">Plain-English explainers of what each law or proposal says, who the regulator is and what happens next, '
-            f'each with a link to the official text and the date we checked it.</p>'
-            f'<p class="hero-cta"><a class="btn" href="/stablecoin-rules-compared/">Compare the rules</a>'
-            f'<a class="btn ghost" href="/countries/">Browse countries</a></p>'
-            f'<p class="hero-note">No advice · No price talk · No exchange rankings · No affiliate links</p>'
-            f'</div></section>'
-            f'<section class="wrap section"><h2>Where things stand</h2>{legend}{country_board(available)}</section>'
-            f'<section class="wrap section"><h2>Latest explainers</h2>{post_cards(posts)}</section>')
-    write('/', page(NAME, TAGLINE, '/', home, body_class='home'))
+    home = (f'<section class="wrap section lead">'
+            f'<div class="note"><h2>Editor\u2019s note</h2>'
+            f'<p>We are Rulebook Research, and this site follows how Korea, the United States, the European Union, Hong Kong, Japan and Singapore are writing rules for stablecoins and crypto-assets. '
+            f'Every article is built from official texts such as statutes, bills and regulator releases, which we link and date. '
+            f'We do not give investment, tax or legal advice, and we do not rank or recommend any coin or company.</p></div></section>'
+            f'<section class="wrap section"><h2 class="rule-h">Where things stand</h2>{stand_table(posts, available)}{key_line}</section>'
+            f'<section class="wrap section"><h2 class="rule-h">Latest articles</h2>{article_list(posts)}'
+            f'<p class="more"><a href="/stablecoin-rules-compared/">All six jurisdictions compared in one table</a></p></section>')
+    write('/', pg(NAME, TAGLINE, '/', home, body_class='home'))
 
-    write('/404.html', page('Page not found', 'Page not found.', '/404.html',
+    write('/404.html', pg('Page not found', 'Page not found.', '/404.html',
           '<section class="page-head"><div class="wrap"><h1>Page not found</h1><p class="dek">That page does not exist. '
           'Try the <a href="/">home page</a> or the <a href="/countries/">country list</a>.</p></div></section>'))
 

@@ -1,6 +1,6 @@
 ---
 title: "How the EU's MiCA Regulates Stablecoins, and What ESMA Said in October 2026"
-description: "A plain-English guide to MiCA's rules for e-money tokens and asset-referenced tokens: who can issue, redemption at par, no interest, reserves, and ESMA's October 2026 opinion on non-compliant stablecoins."
+description: "A guide to MiCA's rules for e-money tokens and asset-referenced tokens: who can issue, redemption at par, no interest, reserves, and ESMA's October 2026 opinion on non-compliant stablecoins."
 slug: mica-stablecoin-rules-eu-esma-opinion
 date: 2026-12-02
 updated: 2026-12-02

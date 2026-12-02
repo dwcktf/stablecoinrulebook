@@ -3,7 +3,7 @@
 Usage: pip install -r requirements.txt && python build.py   ->  writes ./public
 No external requests: system fonts only, self-made favicon.
 """
-import html, json, re, shutil, datetime as dt
+import html, json, re, shutil, hashlib, datetime as dt
 from pathlib import Path
 from email.utils import format_datetime
 import markdown
@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / 'public'
 KST = dt.timezone(dt.timedelta(hours=9))
 YEAR = 2026
+CSS_VER = hashlib.sha256((ROOT / 'static' / 'style.css').read_bytes()).hexdigest()[:10]
 
 COUNTRIES = [
     ('korea', 'Korea', 'Korea', 'Financial Services Commission (FSC); National Assembly'),
@@ -135,7 +136,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
 <meta property="og:site_name" content="{NAME}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/rss.xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_VER}">
 {extra_head}</head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>

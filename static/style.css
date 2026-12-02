@@ -1,0 +1,30 @@
+:root{--fg:#1b1f24;--muted:#57606a;--bg:#fff;--accent:#0b5cad;--line:#d0d7de;--soft:#f6f8fa}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.1rem}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+.site-header{border-bottom:1px solid var(--line);background:var(--soft)}
+.site-header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding-top:.8rem;padding-bottom:.8rem}
+.brand{font-weight:700;font-size:1.15rem;color:var(--fg);text-decoration:none}
+nav a{margin-left:1rem}
+main{padding-top:1.5rem;padding-bottom:3rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.3rem 0 .6rem}
+h2{font-size:1.35rem;margin-top:2rem}
+.byline,.meta{color:var(--muted);font-size:.92rem}
+.lede{font-size:1.1rem}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--accent);background:var(--soft)}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.93rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.footnote{font-size:.88rem;color:var(--muted);word-break:break-word}
+.footnote hr{border:0;border-top:1px solid var(--line)}
+ul.posts{list-style:none;padding:0}
+ul.posts li{padding:.8rem 0;border-bottom:1px solid var(--line)}
+ul.posts li>a{font-weight:600;font-size:1.05rem}
+ul.posts p{margin:.3rem 0 0}
+.disclosure{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.site-footer{border-top:1px solid var(--line);background:var(--soft);font-size:.9rem;color:var(--muted);padding:1rem 0}
+@media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9da7b3;--bg:#0d1117;--accent:#58a6ff;--line:#30363d;--soft:#161b22}}

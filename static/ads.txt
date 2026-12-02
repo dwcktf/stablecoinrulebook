@@ -1,0 +1,5 @@
+# ads.txt for stablecoinrulebook.com
+# Placeholder. No advertising is enabled yet.
+# After Google AdSense approves the site, replace the line below with the
+# exact line AdSense shows (it contains the publisher ID) and remove the "#".
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

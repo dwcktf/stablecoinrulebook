@@ -11,7 +11,7 @@ SITE = 'https://stablecoinrulebook.com'
 NAME = 'Stablecoin Rulebook'
 TAGLINE = 'Stablecoin and crypto rules, country by country, from official sources.'
 PUBLISHER = 'Rulebook Research'
-DISCLOSURE = 'The publisher holds no crypto assets.'
+DISCLOSURE = 'The publisher holds crypto assets. This site explains laws and does not recommend or promote any token.'
 ROOT = Path(__file__).parent
 OUT = ROOT / 'public'
 KST = dt.timezone(dt.timedelta(hours=9))

@@ -20,7 +20,7 @@ description: "What this site is, who publishes it, how articles are researched a
 
 ## Who publishes this site
 
-This site is published by **Rulebook Research**, an independent publisher of regulatory explainers and trackers. The publisher holds no crypto assets. Contact: see the [contact page](/contact/).
+This site is published by **Rulebook Research**, an independent publisher of regulatory explainers and trackers. The publisher holds crypto assets. This site explains laws and does not recommend or promote any token. Contact: see the [contact page](/contact/).
 
 ## How articles are made
 

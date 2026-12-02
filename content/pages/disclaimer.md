@@ -20,7 +20,7 @@ We work from official sources and name them, with a "last checked" date. Laws, b
 
 ## Not a regulator or a government site
 
-We are an independent publisher, **Rulebook Research**. We are not affiliated with the Korean Financial Services Commission, the US OCC or Treasury, the European Commission or ESMA, the Hong Kong Monetary Authority, Japan's Financial Services Agency, the Monetary Authority of Singapore or any other authority, even when we link to their documents.
+We are an independent publisher, **Rulebook Research**. The publisher holds crypto assets. This site explains laws and does not recommend or promote any token. We are not affiliated with the Korean Financial Services Commission, the US OCC or Treasury, the European Commission or ESMA, the Hong Kong Monetary Authority, Japan's Financial Services Agency, the Monetary Authority of Singapore or any other authority, even when we link to their documents.
 
 ## Scams
 

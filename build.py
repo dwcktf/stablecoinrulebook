@@ -49,11 +49,13 @@ POST_STATUS = {
     'clarity-act-status-senate-vote-3-january-2027': 'proposed',
 }
 
-# Favicon: self-made, a plain ink-red square with two white rule lines. No wordmark icon in the page.
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
-           '<rect width="32" height="32" fill="#7b2230"/>'
-           '<rect x="7" y="11" width="18" height="2.5" fill="#fbf9f4"/>'
-           '<rect x="7" y="18.5" width="18" height="2.5" fill="#fbf9f4"/></svg>\n')
+# Favicon: a serif 'S' monogram on the accent colour, drawn as a path (Liberation Serif Bold).
+# The multi-size .ico (16/32/48) lives in static/favicon.ico and is copied into public/.
+FAVICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#7b2230"/>
+  <path fill="#fbf9f4" d="M8.46 19.71H9.87L10.59 23.15Q11.26 23.93 12.62 24.46Q13.98 24.99 15.43 24.99Q20.02 24.99 20.02 21.21Q20.02 20.03 19.15 19.21Q18.28 18.4 16.41 17.76Q13.66 16.85 12.45 16.28Q11.24 15.71 10.41 14.94Q9.58 14.18 9.09 13.08Q8.59 11.99 8.59 10.39Q8.59 7.56 10.52 6.08Q12.44 4.6 16.15 4.6Q18.84 4.6 22.1 5.29V10.39H20.68L19.96 7.45Q18.33 6.26 16.15 6.26Q14.19 6.26 13.13 6.99Q12.07 7.72 12.07 9.22Q12.07 10.29 12.95 11.05Q13.83 11.81 15.7 12.4Q19.37 13.6 20.73 14.49Q22.1 15.38 22.82 16.69Q23.54 18 23.54 19.77Q23.54 26.6 15.5 26.6Q13.66 26.6 11.75 26.29Q9.84 25.98 8.46 25.46Z"/>
+</svg>
+'''
 
 
 def status(key):
@@ -251,6 +253,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{NAME}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{NAME}" href="{SITE}/rss.xml">
 <link rel="stylesheet" href="/style.css?v={CSS_VER}">
@@ -310,6 +313,28 @@ def stand_table(posts, available):
                     f'<td data-l="Last checked" class="num"><time datetime="{upd}">{nice_date(upd)}</time></td></tr>')
     return ('<div class="table-wrap"><table class="stand"><thead><tr><th>Jurisdiction</th><th>Status</th><th>Summary</th>'
             '<th>Last checked</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+
+def write_agent_card():
+    summary = (f'{TAGLINE} Published by {PUBLISHER}. {DISCLOSURE} '
+               'Information only; not legal, tax or investment advice.')
+    card = {
+        'name': NAME,
+        'description': summary,
+        'url': SITE,
+        'provider': {'organization': PUBLISHER, 'url': SITE},
+        'version': '1.0.0',
+        'links': {
+            'llms': f'{SITE}/llms.txt',
+            'llms-full': f'{SITE}/llms-full.txt',
+            'sitemap': f'{SITE}/sitemap.xml',
+            'rss': f'{SITE}/rss.xml',
+        },
+    }
+    raw = json.dumps(card, ensure_ascii=False, indent=2)
+    json.loads(raw)
+    dest = OUT / '.well-known'
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / 'agent-card.json').write_text(raw + '\n', encoding='utf-8')
 
 
 def main():
@@ -432,6 +457,7 @@ def main():
            f'<atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>' + ''.join(items) + '</channel></rss>\n')
     (OUT / 'rss.xml').write_text(rss)
     write_llms(posts, pages, available)
+    write_agent_card()
     print(f'built {len(posts)} posts, {len(urls)} URLs into {OUT}')
 
 

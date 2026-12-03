@@ -12,3 +12,10 @@ https://:version.:project.pages.dev/*
 
 /style.css
   Cache-Control: public, max-age=31536000, immutable
+
+/favicon.ico
+  Content-Type: image/x-icon
+
+/.well-known/agent-card.json
+  Content-Type: application/json
+

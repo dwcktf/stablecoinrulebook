@@ -120,6 +120,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
     nav = ''.join(nav_link(h, l, section) for h, l in
                   [('/', 'Home'), ('/countries/', 'Countries'), ('/stablecoin-rules-compared/', 'Compare'), ('/about/', 'About')])
     upd = f'Last updated <time datetime="{updated}">{nice_date(updated)}</time>' if updated else ''
+    title_tag = "h1" if body_class == "home" else "p"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -143,7 +144,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
 <header class="masthead">
   <div class="wrap">
     <p class="strap"><span>Published by {PUBLISHER}</span><span>{upd}</span></p>
-    <p class="title"><a href="/" aria-label="{NAME}, home">Stablecoin Rulebook</a></p>
+    <{title_tag} class="title"><a href="/" aria-label="{NAME}, home">Stablecoin Rulebook</a></{title_tag}>
     <p class="sub">Stablecoin and crypto rules, country by country, from official sources</p>
     <nav aria-label="Main">{nav}</nav>
   </div>

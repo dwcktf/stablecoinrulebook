@@ -5,7 +5,8 @@ Source for https://stablecoinrulebook.com, published by Rulebook Research.
 - `content/posts/` – articles (Markdown with a short front-matter block)
 - `content/pages/` – About, Contact, Disclaimer, Privacy
 - `static/` – CSS, robots.txt, ads.txt, _headers (copied as-is)
-- `build.py` – builds the static site into `public/`
+- `functions/` – Cloudflare Pages middleware (www host 301 to the apex)
+- `build.py` – builds the static site into `public/`, including `/llms.txt` and `/llms-full.txt`
 
 Build locally:
 

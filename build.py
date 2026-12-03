@@ -101,6 +101,122 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+COUNTRIES_INDEX_DESC = 'Stablecoin and crypto rules by country, with the current status of each.'
+
+
+def country_desc(label):
+    return (f'Stablecoin and crypto rules in {label}: status, regulators and dated '
+            'explainers linked to official sources.')
+
+
+def ld_script(data):
+    raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    parsed = json.loads(raw)
+    if parsed != json.loads(json.dumps(parsed, ensure_ascii=False, separators=(',', ':'))):
+        raise ValueError('JSON-LD failed to round-trip through json.loads')
+    return f'<script type="application/ld+json">{raw}</script>\n'
+
+
+def organization_ld():
+    return {'@type': 'Organization', '@id': f'{SITE}/#organization',
+            'name': PUBLISHER, 'url': f'{SITE}/'}
+
+
+def website_ld():
+    return {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', 'name': NAME, 'url': f'{SITE}/',
+         'description': TAGLINE, 'inLanguage': 'en',
+         'publisher': {'@id': f'{SITE}/#organization'}},
+        organization_ld(),
+    ]}
+
+
+def article_ld(p):
+    url = f'{SITE}/{p["slug"]}/'
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        'headline': p['title'],
+        'description': p['description'],
+        'datePublished': p['date'],
+        'dateModified': p['updated'],
+        'inLanguage': 'en',
+        'author': {'@type': 'Organization', 'name': PUBLISHER},
+        'publisher': {'@type': 'Organization', 'name': PUBLISHER, 'url': f'{SITE}/'},
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
+    }
+
+
+def breadcrumb_ld(items):
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': name, 'item': url}
+            for i, (name, url) in enumerate(items, 1)
+        ],
+    }
+
+
+def abs_md_links(text):
+    return re.sub(r'\]\((/[^)]*)\)', lambda m: f']({SITE}{m.group(1)})', text)
+
+
+def write_llms(posts, pages, available):
+    summary = (f'{TAGLINE} Published by {PUBLISHER}. {DISCLOSURE} '
+               'Information only; not legal, tax or investment advice.')
+    lines = [f'# {NAME}', '', f'> {summary}', '']
+
+    def item(title, url, desc):
+        return f'- [{title}]({url}): {desc}'
+
+    lines += ['## Site', '',
+              item(NAME, f'{SITE}/', TAGLINE)]
+    for pg in pages:
+        lines.append(item(pg['title'], f'{SITE}/{pg["slug"]}/', pg['description']))
+    lines.append(item('Countries', f'{SITE}/countries/', COUNTRIES_INDEX_DESC))
+    lines += ['', '## Countries', '']
+    for slug, label, key, _ in COUNTRIES:
+        if slug in available:
+            lines.append(item(label, f'{SITE}/countries/{slug}/', country_desc(label)))
+    lines += ['', '## Articles', '']
+    for p in posts:
+        lines.append(item(p['title'], f'{SITE}/{p["slug"]}/', p['description']))
+    lines.append('')
+    (OUT / 'llms.txt').write_text('\n'.join(lines), encoding='utf-8')
+
+    full = [f'# {NAME}', '', f'> {summary}', '',
+            f'The sections below are the source text of each article and static page on {SITE}.',
+            '']
+    for p in posts:
+        full += [f'# {p["title"]}', '',
+                 f'- URL: {SITE}/{p["slug"]}/',
+                 f'- Published: {p["date"]}',
+                 f'- Last checked: {p["updated"]}']
+        if p.get('country'):
+            full.append(f'- Jurisdiction: {p["country"]}')
+        full += ['', abs_md_links(p['body'].strip()), '', '---', '']
+    for pg in pages:
+        full += [f'# {pg["title"]}', '',
+                 f'- URL: {SITE}/{pg["slug"]}/', '',
+                 abs_md_links(pg['body'].strip()), '', '---', '']
+    for slug, label, key, regulators in COUNTRIES:
+        if slug not in available:
+            continue
+        st, note = COUNTRY_STATUS[slug]
+        full += [f'# {label}', '',
+                 f'- URL: {SITE}/countries/{slug}/',
+                 f'- Status: {BADGES[st]}. {note}',
+                 f'- Authorities covered: {regulators}', '',
+                 'Articles:']
+        for p in posts:
+            if p.get('country') == key:
+                full.append(f'- [{p["title"]}]({SITE}/{p["slug"]}/): {p["description"]}')
+        full += ['', '---', '']
+    text = '\n'.join(full).strip() + '\n'
+    (OUT / 'llms-full.txt').write_text(text, encoding='utf-8')
+
+
 def nice_date(s):
     d = dt.date.fromisoformat(s)
     return f'{d.day} {d.strftime("%B %Y")}'
@@ -218,12 +334,7 @@ def main():
     pg = lambda *a, **k: page(*a, updated=latest, **k)
 
     for p in posts:
-        art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'],
-               'description': p['description'], 'datePublished': p['date'], 'dateModified': p['updated'],
-               'author': {'@type': 'Organization', 'name': PUBLISHER},
-               'publisher': {'@type': 'Organization', 'name': PUBLISHER},
-               'mainEntityOfPage': f'{SITE}/{p["slug"]}/'}
-        ld = f'<script type="application/ld+json">{json.dumps(art)}</script>\n'
+        ld = ld_script(article_ld(p))
         wide = ' wide' if p['slug'] == 'stablecoin-rules-compared' else ''
         country = p.get('country', '')
         cslug = next((s for s, l, k, _ in COUNTRIES if k == country), None)
@@ -240,12 +351,19 @@ def main():
         write(f'/{p["slug"]}/', pg(p['title'], p['description'], f'/{p["slug"]}/', body, 'article', ld))
         urls.append((f'/{p["slug"]}/', p['updated']))
 
+    pages = []
     for f in sorted((ROOT / 'content' / 'pages').glob('*.md')):
         fm, body = parse(f)
         slug = fm.get('slug', f.stem)
+        desc = fm.get('description', '')
+        if not desc:
+            # fall back to the existing dek or the first sentence; do not invent claims
+            first = re.split(r'(?<=\.)\s', body.strip(), maxsplit=1)[0]
+            desc = first.replace('\n', ' ').strip()
+        pages.append({'title': fm['title'], 'description': desc, 'slug': slug, 'body': body})
         b = (f'<article class="article"><header class="art-head wrap"><h1>{esc(fm["title"])}</h1></header>'
              f'<div class="prose wrap">{md(body)}</div></article>')
-        write(f'/{slug}/', pg(fm['title'], fm.get('description', ''), f'/{slug}/', b))
+        write(f'/{slug}/', pg(fm['title'], desc, f'/{slug}/', b))
         urls.append((f'/{slug}/', '2026-12-02'))
 
     available = []
@@ -265,15 +383,23 @@ def main():
                 f'</div></section>'
                 f'<section class="wrap section"><h2 class="rule-h">Articles</h2>{article_list(cp)}'
                 f'<p class="more"><a href="/stablecoin-rules-compared/">Compare all six jurisdictions in one table</a></p></section>')
-        desc = f'Stablecoin and crypto rules in {label}: status, regulators and dated explainers linked to official sources.'
-        write(f'/countries/{slug}/', pg(f'{label}: stablecoin and crypto rules', desc, f'/countries/{slug}/', body))
+        desc = country_desc(label)
+        crumbs = breadcrumb_ld([
+            (NAME, f'{SITE}/'),
+            ('Countries', f'{SITE}/countries/'),
+            (label, f'{SITE}/countries/{slug}/'),
+        ])
+        write(f'/countries/{slug}/', pg(f'{label}: stablecoin and crypto rules', desc, f'/countries/{slug}/', body,
+                                       extra_head=ld_script(crumbs)))
         urls.append((f'/countries/{slug}/', upd))
 
     key_line = ('<p class="legend">Status key: ' + ' '.join(status(k) for k in BADGES) +
                 '. <em>Pending</em> means a law has passed but its main rules have not started yet.</p>')
-    write('/countries/', pg('Countries', 'Stablecoin and crypto rules by country, with the current status of each.', '/countries/',
+    crumbs = breadcrumb_ld([(NAME, f'{SITE}/'), ('Countries', f'{SITE}/countries/')])
+    write('/countries/', pg('Countries', COUNTRIES_INDEX_DESC, '/countries/',
           f'<section class="page-head"><div class="wrap"><h1>Countries</h1><p class="dek">Where each jurisdiction stands, with a dated article for each.</p></div></section>'
-          f'<section class="wrap section">{stand_table(posts, available)}{key_line}</section>'))
+          f'<section class="wrap section">{stand_table(posts, available)}{key_line}</section>',
+          extra_head=ld_script(crumbs)))
     urls.append(('/countries/', latest))
 
     home = (f'<section class="wrap section lead">'
@@ -284,7 +410,7 @@ def main():
             f'<section class="wrap section"><h2 class="rule-h">Where things stand</h2>{stand_table(posts, available)}{key_line}</section>'
             f'<section class="wrap section"><h2 class="rule-h">Latest articles</h2>{article_list(posts)}'
             f'<p class="more"><a href="/stablecoin-rules-compared/">All six jurisdictions compared in one table</a></p></section>')
-    write('/', pg(NAME, TAGLINE, '/', home, body_class='home'))
+    write('/', pg(NAME, TAGLINE, '/', home, body_class='home', extra_head=ld_script(website_ld())))
 
     write('/404.html', pg('Page not found', 'Page not found.', '/404.html',
           '<section class="page-head"><div class="wrap"><h1>Page not found</h1><p class="dek">That page does not exist. '
@@ -305,6 +431,7 @@ def main():
            f'<title>{NAME}</title><link>{SITE}/</link><description>{esc(TAGLINE)}</description><language>en</language>'
            f'<atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>' + ''.join(items) + '</channel></rss>\n')
     (OUT / 'rss.xml').write_text(rss)
+    write_llms(posts, pages, available)
     print(f'built {len(posts)} posts, {len(urls)} URLs into {OUT}')
 
 

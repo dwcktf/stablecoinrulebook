@@ -10,7 +10,7 @@ import markdown
 
 SITE = 'https://stablecoinrulebook.com'
 NAME = 'Stablecoin Rulebook'
-TAGLINE = 'Stablecoin and crypto rules, country by country, from official sources.'
+TAGLINE = 'Stablecoin rules by country, Asia first: official sources, plain English, every change dated.'
 PUBLISHER = 'Rulebook Research'
 DISCLOSURE = 'The publisher holds crypto assets. This site explains laws and does not recommend or promote any token.'
 ROOT = Path(__file__).parent
@@ -430,7 +430,8 @@ def main():
     home = (f'<section class="wrap section lead">'
             f'<div class="note"><h2>Editor\u2019s note</h2>'
             f'<p>We are Rulebook Research, and this site follows how Korea, the United States, the European Union, Hong Kong, Japan and Singapore are writing rules for stablecoins and crypto-assets. '
-            f'Every article is built from official texts such as statutes, bills and regulator releases, which we link and date. '
+            f'We start with Korea and the rest of Asia, read Korean-language sources directly, and explain them in plain English. '
+            f'Every article is built from official texts such as statutes, bills and regulator releases, which we link and date, and every change to an article is recorded in its change log. '
             f'We do not give investment, tax or legal advice, and we do not rank or recommend any coin or company.</p></div></section>'
             f'<section class="wrap section"><h2 class="rule-h">Where things stand</h2>{stand_table(posts, available)}{key_line}</section>'
             f'<section class="wrap section"><h2 class="rule-h">Latest articles</h2>{article_list(posts)}'

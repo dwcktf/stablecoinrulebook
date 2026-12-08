@@ -1,24 +1,26 @@
 ---
 title: "Stablecoin Rules Compared: Korea, the US, the EU, Hong Kong, Singapore and Japan"
-description: "A side-by-side table of who may issue a stablecoin, what backs it, whether interest is allowed and where each law or proposal stands on 2 December 2026, with links to our country explainers and their official sources."
+description: "A side-by-side table of who may issue a stablecoin, what backs it, whether interest is allowed and where each law or proposal stands (Korea updated 8 December 2026, the rest checked 2 December 2026), with links to our country explainers and their official sources."
 slug: stablecoin-rules-compared
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-08
 category: Comparison
 country: Global
 author: Rulebook Research
 order: 8
 ---
 
-> **Information only.** This compares laws, bills and regulator statements. It is not legal, tax or investment advice and does not recommend any coin, issuer or country. See our [disclaimer](/disclaimer/). **Last checked: 2 December 2026.** A dash (—) means "our explainer does not cover this", not "there is no rule". Laws and proposals are at very different stages, so read the status table first.
+> **Information only.** This compares laws, bills and regulator statements. It is not legal, tax or investment advice and does not recommend any coin, issuer or country. See our [disclaimer](/disclaimer/). **Last checked: 2 December 2026; the Korea rows were updated on 8 December 2026.** A dash (—) means "our explainer does not cover this", not "there is no rule". Laws and proposals are at very different stages, so read the status table first.
+>
+> **Updated 8 December 2026:** the Korea row now says the 3 December hearing was held (the first version said it was scheduled). The other rows were not rechecked and keep their 2 December status.
 
 **Short answer:** The six jurisdictions we track are not at the same point. Hong Kong, the EU and Japan have laws that already apply to stablecoins. The US GENIUS Act is law but takes effect on 18 January 2027. Korea's and Singapore's rules are still proposals. Where our posts cover the point, issuers in Korea, the US, the EU and Singapore are all barred or proposed to be barred from paying interest to holders, and each system limits who can issue.[^1][^2][^3][^4]
 
-## Where each one stands (2 December 2026)
+## Where each one stands (Korea as of 8 December 2026; the others as of 2 December 2026)
 
 | | Status | What the status means | Post |
 |---|---|---|---|
-| **Korea** | Government bill, not law | Introduced 26 Nov 2026; a public hearing is scheduled for 3 Dec. Nothing applies yet.[^5] | [Bill overview](/korea-digital-asset-framework-bill-explained/), [stablecoin rules](/korea-won-stablecoin-rules-bank-majority/) |
+| **Korea** | Government bill, not law | Introduced 26 Nov 2026; the National Assembly's Political Affairs Committee held a public hearing on 3 Dec, where the exchange ownership cap was the main topic. A hearing is not a vote, and nothing applies yet.[^5][^9] | [Bill overview](/korea-digital-asset-framework-bill-explained/), [stablecoin rules](/korea-won-stablecoin-rules-bank-majority/) |
 | **United States** | **Law** (GENIUS Act, signed 18 Jul 2025); separate market-structure bill pending | The OCC says the Act and its final rule take effect on 18 Jan 2027. The CLARITY Act (H.R. 3633) is not law: the Senate voted 49–50 on 15 Sep 2026 not to end debate on taking it up.[^2][^6] | [GENIUS Act](/genius-act-explained-us-payment-stablecoin-rules/), [CLARITY Act](/clarity-act-status-senate-vote-3-january-2027/) |
 | **European Union** | **Law** (MiCA, Regulation (EU) 2023/1114) | In force. On 8 Oct 2026 ESMA said authorised providers should stop serving clients with non-compliant stablecoins, with remediation of remaining holdings no later than three months after publication (about 8 Jan 2027 by our arithmetic).[^3] | [MiCA and ESMA](/mica-stablecoin-rules-eu-esma-opinion/) |
 | **Hong Kong** | **Law** (Stablecoins Ordinance) | In force since 1 Aug 2025. The HKMA granted its first two licences on 10 Apr 2026.[^7] | [Hong Kong](/hong-kong-stablecoins-ordinance-first-licences/) |
@@ -55,10 +57,11 @@ order: 8
 - **Timing.** The US law starts 18 Jan 2027; the EU's remediation window ends about 8 Jan 2027; the CLARITY Act's Congress ends 3 Jan 2027; Japan's crypto provisions start by 22 Jul 2027 at the latest; Korea and Singapore have no start date.[^2][^3][^6][^8]
 
 > **What changed / What to watch**
-> - **Changed:** This is a new table. It will be updated when any country post changes.
-> - **Watch:** Korea's 3 Dec hearing and next committee step; the US effective date (18 Jan 2027) and any Senate action on H.R. 3633; MAS's response to its consultation; the Japanese Cabinet Order setting a start date; ESMA's remediation deadline.
+> - **Changed:** Korea's row now reflects the 3 Dec hearing (held; the bill is still not law). The other rows are unchanged from 2 Dec. The table will be updated when any country post changes.
+> - **Watch:** Korea's next committee step (a further public hearing was reported as planned, with no official date found); the US effective date (18 Jan 2027) and any Senate action on H.R. 3633; MAS's response to its consultation; the Japanese Cabinet Order setting a start date; ESMA's remediation deadline.
 
 **Change log**
+- 2026-12-08: Korea row updated: the 3 Dec hearing was held (it was "scheduled" in the first version); added the hearing post and a further-hearing note to "What to watch". Other rows not rechecked.
 - 2026-12-02: First version.
 
 ## Sources
@@ -73,3 +76,4 @@ Each row is taken from the explainer linked in the table. The primary sources be
 [^6]: Congress.gov, the House Clerk, GovInfo (Senate-reported text of H.R. 3633) and the 20th Amendment; see post 10.
 [^7]: Hong Kong Monetary Authority press release, 10 Apr 2026, inSight article and issuer register; see post 5.
 [^8]: FSA (Japan) bill documents for the 221st Diet session, and e-Gov texts of the Payment Services Act and the FIEA; see post 9.
+[^9]: Yonhap Infomax (Korean), 3 Dec 2026, https://news.einfomax.co.kr/news/articleView.html?idxno=4447909, and Chosun Biz (Korean), 7 Dec 2026, https://biz.chosun.com/stock/finance/2026/12/07/UMQMGNJ33NERJGU23KP3HGPO4E/ (both read 8 Dec 2026); see our [hearing post](/korea-digital-asset-bill-hearing-3-december-2026/) and post 1.

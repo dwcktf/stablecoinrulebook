@@ -3,13 +3,15 @@ title: "Korea's Won Stablecoin Rules: Why Banks Would Need More Than 50%"
 description: "Who could issue a Korean-won stablecoin under the government's digital asset bill: the bank-majority rule, KRW 5 billion capital, 100% reserves, no interest, and the rules for foreign issuers."
 slug: korea-won-stablecoin-rules-bank-majority
 date: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-08
 category: Stablecoins
 country: Korea
 order: 2
 ---
 
 > **Information only.** This describes a proposed law and public documents. It is not legal, tax or investment advice and does not recommend any coin. See our [disclaimer](/disclaimer/). **Last checked: 2 December 2026 (KST).** The bill has not passed; details may change.
+>
+> **Updated 8 December 2026:** the 3 December public hearing was held (see our [hearing post](/korea-digital-asset-bill-hearing-3-december-2026/)). The sentence below that said it "is set" was changed to the past tense. Nothing else on this page was changed.
 
 **Short answer:** Under the government's digital asset bill, a Korean-won stablecoin could be issued at first only by a consortium in which banks together own **more than 50 percent**. A fintech or tech company could still be the **largest single shareholder**, as long as the banks' combined stake stays above half. Issuers would need a licence from the Financial Services Commission (FSC), at least KRW 5 billion in equity capital, and reserves of at least 100 percent of the coins in circulation. Holders could not be paid interest.[^fsc]
 
@@ -60,13 +62,14 @@ The Herald Business previewed these points for the 3 December hearing:[^herald-h
 
 ## Where the bill stands
 
-The government bill was introduced in the National Assembly on 26 November 2026.[^herald-intro] A public hearing is set for 3 December, and the Assembly has yet to vote.[^herald-hearing] Bizwatch reported that some governing-party members of the subcommittee did not co-sponsor the bill and that two oppose the exchange-ownership cap; it did not describe the stablecoin rule as the main obstacle.[^bizwatch] Nothing here takes effect until the bill passes and an enforcement decree is issued.
+The government bill was introduced in the National Assembly on 26 November 2026.[^herald-intro] A public hearing was held on 3 December (see our [hearing post](/korea-digital-asset-bill-hearing-3-december-2026/)), and the Assembly has yet to vote.[^herald-hearing] Bizwatch reported that some governing-party members of the subcommittee did not co-sponsor the bill and that two oppose the exchange-ownership cap; it did not describe the stablecoin rule as the main obstacle.[^bizwatch] Nothing here takes effect until the bill passes and an enforcement decree is issued.
 
 **What to watch:** whether the 50 percent rule survives committee, what the decree says about non-bank consortiums, and which banks and fintechs form consortiums. We will log official steps on the [Korea tracker](/countries/korea/).
 
 **See also:** how [the US](/genius-act-explained-us-payment-stablecoin-rules/), [the EU](/mica-stablecoin-rules-eu-esma-opinion/) and [Hong Kong](/hong-kong-stablecoins-ordinance-first-licences/) decide who may issue a stablecoin.
 
 **Change log**
+- 2026-12-08: Changed "A public hearing is set for 3 December" to "was held on 3 December" and linked the hearing post.
 - 2026-12-02: First version.
 
 ## Sources

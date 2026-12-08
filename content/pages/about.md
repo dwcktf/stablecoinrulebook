@@ -1,16 +1,23 @@
 ---
 title: "About Stablecoin Rulebook"
 slug: about
-description: "What this site is, who publishes it, how articles are researched and written, how AI is used, and how to report a mistake."
+description: "What this site is, what makes it different (dated, primary-source tracking of stablecoin rules by country, with Korea and Asia depth), who publishes it, how articles are made, how AI is used, and how to report a mistake."
 ---
 
-**Stablecoin Rulebook** tracks how governments write the rules for stablecoins and crypto-assets. We start with Korea, then follow the United States, the European Union, Hong Kong, Japan and Singapore. For each country we show what the law or proposal says, who the regulator is, what the current status is, and what happens next, with a link to the official source and the date we last checked it.
+**Stablecoin Rulebook** tracks how governments write the rules for stablecoins and crypto-assets, country by country, from official sources, with every change dated. We start with Korea and the rest of Asia, then follow the United States and the European Union. For each country we show what the law or proposal says, who the regulator is, what the current status is, and what happens next, with a link to the official source and the date we last checked it.
+
+## What makes this site different
+
+- **Primary sources, dated.** We start from the statute, bill, regulator release or register, and link it. Every article shows the date we last checked it, and where we rely on news reports instead, we say so and label them as secondary.
+- **Every change recorded.** Each article has a change log. When a vote, hearing, final rule or licence changes the picture, we update the article, mark it "Updated" with the date, and keep the original publication date.
+- **Plain-English side-by-side.** Our [comparison table](/stablecoin-rules-compared/) sets Korea, the United States, the European Union, Hong Kong, Singapore and Japan next to each other on who may issue, reserves, redemption and interest, and shows which rules are law and which are still proposals.
+- **Korea and Asia in depth.** Korea, Hong Kong, Singapore and Japan make up most of our coverage. We read Korean-language reports and official releases directly and explain them in English. When an official record, such as hearing minutes, is not yet published, we say so rather than guess.
 
 ## What we publish
 
 - **Explainers:** guides to a specific law, bill or regulator statement.
-- **Country trackers:** one page per country with status, key dates and a dated change log.
-- **Comparisons and a glossary:** how the same question (who may issue, what reserves, whether interest is allowed) is answered in different places.
+- **Country pages:** one page per country with the current status, the regulators covered, the date we last checked, and links to each article.
+- **Comparisons:** how the same question (who may issue, what reserves, whether interest is allowed) is answered in different places.
 
 ## What we do not do
 
@@ -37,4 +44,6 @@ If you find an error, write to the address on the [contact page](/contact/) with
 
 The site is currently funded by the publisher. If Google AdSense approves the site, it will also show advertising. Advertisers do not see or influence articles. Ads shown by third parties are not endorsements.
 
-_Last updated: 2 December 2026._
+_Last updated: 8 December 2026._
+
+**Updated 8 December 2026:** we added the "What makes this site different" section and corrected the description of our country pages and comparisons.

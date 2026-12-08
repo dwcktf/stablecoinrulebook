@@ -264,7 +264,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
   <div class="wrap">
     <p class="strap"><span>Published by {PUBLISHER}</span><span>{upd}</span></p>
     <{title_tag} class="title"><a href="/" aria-label="{NAME}, home">Stablecoin Rulebook</a></{title_tag}>
-    <p class="sub">Stablecoin and crypto rules, country by country, from official sources</p>
+    <p class="sub">{TAGLINE}</p>
     <nav aria-label="Main">{nav}</nav>
   </div>
 </header>

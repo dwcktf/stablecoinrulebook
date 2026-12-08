@@ -4,7 +4,7 @@ slug: privacy
 description: "How Stablecoin Rulebook handles visitor data, cookies, Google advertising cookies and the messages you send us."
 ---
 
-_Effective: 2 December 2026. Operated by Rulebook Research. Contact: hello@stablecoinrulebook.com._
+_Effective: 2 December 2026 (last updated: 8 December 2026). Operated by Rulebook Research. Contact: hello@stablecoinrulebook.com._
 
 This policy explains what information this website handles and why. We keep it short because we collect very little.
 
@@ -13,7 +13,7 @@ This policy explains what information this website handles and why. We keep it s
 - **Messages you send us.** If you email us, we receive your email address and the content of your message. We use it only to reply and to check a correction. We do not sell it or add you to a mailing list.
 - **Basic server data.** The hosting provider (Cloudflare) processes technical data such as IP address and browser type to deliver the site and protect it from abuse. See Cloudflare's own privacy policy for how it does this.
 - **Search data.** We use Google Search Console, which shows us aggregated search queries and clicks. It does not tell us who individual visitors are.
-- **Analytics.** We do not use analytics tools or analytics cookies.
+- **Analytics.** We use [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to count page views. It does not use cookies or other storage in your browser, and it gives us aggregate counts of page views and page-load performance rather than profiles of individual visitors.
 - **Advertising data (only if ads are enabled).** See the next section.
 
 ## Advertising and cookies
@@ -49,3 +49,5 @@ We link to government and news sites. Their privacy practices are their own.
 ## Changes
 
 We will update this page when our practices change, and show the effective date at the top.
+
+**Updated 8 December 2026:** we added that the site uses Cloudflare Web Analytics (cookieless, aggregate page-view counts). The earlier wording said we used no analytics tools.

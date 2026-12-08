@@ -274,7 +274,7 @@ def page(title, desc, path, body, kind='website', extra_head='', body_class='', 
 <footer class="site-footer">
   <div class="wrap">
     <p class="foot-title">Stablecoin Rulebook</p>
-    <p class="disc"><strong>Disclosure.</strong> Published by {PUBLISHER}. {DISCLOSURE} Information only; not legal, tax or investment advice. There are no affiliate links, ads or tracking on this site.</p>
+    <p class="disc"><strong>Disclosure.</strong> Published by {PUBLISHER}. {DISCLOSURE} Information only; not legal, tax or investment advice. There are no affiliate links or ads on this site; it uses <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> only for aggregate page-view counts.</p>
     <p class="foot-links"><a href="/disclaimer/">Disclaimer</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a></p>
     <p class="copy">© {YEAR} {PUBLISHER}</p>
   </div>

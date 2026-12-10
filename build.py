@@ -58,12 +58,29 @@ FAVICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 '''
 
 
+CHANGELOG = json.loads((ROOT / 'content' / 'changelog.json').read_text(encoding='utf-8'))
+
+
+def changelog_table(slug):
+    rows = []
+    for e in CHANGELOG.get(slug, []):
+        rows.append(f'<tr><th scope="row" data-l="Date"><time datetime="{e["date"]}">{nice_date(e["date"])}</time></th>'
+                    f'<td data-l="What changed">{esc(e["what"])}</td>'
+                    f'<td data-l="Official source"><a href="{esc(e["url"])}">{esc(e["src"])}</a></td>'
+                    f'<td data-l="Checked" class="num"><time datetime="{e["checked"]}">{nice_date(e["checked"])}</time></td></tr>')
+    return ('<div class="table-wrap" tabindex="0" role="region" aria-label="Changelog (scrolls sideways on small screens)">'
+            '<table class="stand clog"><thead><tr><th>Date</th><th>What changed</th><th>Official source</th><th>Checked</th></tr></thead>'
+            '<tbody>' + ''.join(rows) + '</tbody></table></div>')
+
+
 def status(key):
     return f'<span class="status s-{key}">{BADGES[key]}</span>' if key else ''
 
 
 def country_updated(posts, key):
     ups = [p['updated'] for p in posts if p.get('country') == key]
+    slug = next((sl for sl, l, k, _ in COUNTRIES if k == key), None)
+    ups += [e['checked'] for e in CHANGELOG.get(slug, [])]
     return max(ups) if ups else None
 
 
@@ -214,6 +231,9 @@ def write_llms(posts, pages, available):
         for p in posts:
             if p.get('country') == key:
                 full.append(f'- [{p["title"]}]({SITE}/{p["slug"]}/): {p["description"]}')
+        full += ['', 'Changelog (official sources):']
+        for e in CHANGELOG.get(slug, []):
+            full.append(f'- {e["date"]}: {e["what"]} Source: {e["src"]}, {e["url"]} (checked {e["checked"]})')
         full += ['', '---', '']
     text = '\n'.join(full).strip() + '\n'
     (OUT / 'llms-full.txt').write_text(text, encoding='utf-8')
@@ -389,7 +409,7 @@ def main():
         b = (f'<article class="article"><header class="art-head wrap"><h1>{esc(fm["title"])}</h1></header>'
              f'<div class="prose wrap">{md(body)}</div></article>')
         write(f'/{slug}/', pg(fm['title'], desc, f'/{slug}/', b))
-        urls.append((f'/{slug}/', '2026-12-02'))
+        urls.append((f'/{slug}/', fm.get('updated', '2026-12-02')))
 
     available = []
     for slug, label, key, regulators in COUNTRIES:
@@ -397,7 +417,7 @@ def main():
         if not cp:
             continue
         available.append(slug)
-        upd = max(p['updated'] for p in cp)
+        upd = country_updated(posts, key)
         st, note = COUNTRY_STATUS[slug]
         body = (f'<section class="page-head"><div class="wrap">'
                 f'<p class="kicker"><a href="/">Home</a> / <a href="/countries/">Countries</a></p>'
@@ -407,7 +427,10 @@ def main():
                 f'<div><dt>Last checked</dt><dd><time datetime="{upd}">{nice_date(upd)}</time></dd></div></dl>'
                 f'</div></section>'
                 f'<section class="wrap section"><h2 class="rule-h">Articles</h2>{article_list(cp)}'
-                f'<p class="more"><a href="/stablecoin-rules-compared/">Compare all six jurisdictions in one table</a></p></section>')
+                f'<p class="more"><a href="/stablecoin-rules-compared/">Compare all six jurisdictions in one table</a></p></section>'
+                f'<section class="wrap section"><h2 class="rule-h" id="changelog">Changelog (official sources)</h2>'
+                f'<p class="legend">Each entry links an official source and shows the date we checked it. See also <a href="/in-force-today/">what is in force today</a>.</p>'
+                f'{changelog_table(slug)}</section>')
         desc = country_desc(label)
         crumbs = breadcrumb_ld([
             (NAME, f'{SITE}/'),
@@ -423,7 +446,7 @@ def main():
     crumbs = breadcrumb_ld([(NAME, f'{SITE}/'), ('Countries', f'{SITE}/countries/')])
     write('/countries/', pg('Countries', COUNTRIES_INDEX_DESC, '/countries/',
           f'<section class="page-head"><div class="wrap"><h1>Countries</h1><p class="dek">Where each jurisdiction stands, with a dated article for each.</p></div></section>'
-          f'<section class="wrap section">{stand_table(posts, available)}{key_line}</section>',
+          f'<section class="wrap section">{stand_table(posts, available)}{key_line}<p class="more"><a href="/in-force-today/">What\u2019s in force today</a>, one line per jurisdiction with official sources</p></section>',
           extra_head=ld_script(crumbs)))
     urls.append(('/countries/', latest))
 
@@ -435,7 +458,7 @@ def main():
             f'We do not give investment, tax or legal advice, and we do not rank or recommend any coin or company.</p></div></section>'
             f'<section class="wrap section"><h2 class="rule-h">Where things stand</h2>{stand_table(posts, available)}{key_line}</section>'
             f'<section class="wrap section"><h2 class="rule-h">Latest articles</h2>{article_list(posts)}'
-            f'<p class="more"><a href="/stablecoin-rules-compared/">All six jurisdictions compared in one table</a></p></section>')
+            f'<p class="more"><a href="/in-force-today/">What\u2019s in force today</a> \u00b7 <a href="/stablecoin-rules-compared/">All six jurisdictions compared in one table</a></p></section>')
     write('/', pg(NAME, TAGLINE, '/', home, body_class='home', extra_head=ld_script(website_ld())))
 
     write('/404.html', pg('Page not found', 'Page not found.', '/404.html',

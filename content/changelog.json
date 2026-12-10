@@ -1,0 +1,196 @@
+{
+ "korea": [
+  {
+   "date": "2026-12-11",
+   "what": "The National Assembly record for bill 2223314 (introduced by Rep. Yoo Dong-soo and 11 others, based on the FSC proposal) shows the legislative-notice period (30 Nov to 14 Dec 2026) and no decision date or result. Nothing has passed.",
+   "src": "National Assembly bill record 2223314",
+   "url": "https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-12-08",
+   "what": "The FSC posted an explanation of its legislative proposal on its official X account, pointing to a longer note on its blog (a reply to a 7 December press report). We have not summarised the blog text.",
+   "src": "FSC (@fsckorea) post, 8 Dec 2026",
+   "url": "https://x.com/fsckorea/status/2130107516231299159",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-11-26",
+   "what": "Bill 2223314, the Act on the Innovation of the Digital Asset Industry and User Protection, submitted to the National Assembly and referred to the Political Affairs Committee.",
+   "src": "National Assembly bill record 2223314",
+   "url": "https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-11-24",
+   "what": "The FSC set out its legislative proposal on digital assets: licences by business type, won stablecoins, a 20% exchange ownership cap.",
+   "src": "FSC press release",
+   "url": "https://www.fsc.go.kr/eng/pr010101/88214",
+   "checked": "2026-12-02"
+  }
+ ],
+ "united-states": [
+  {
+   "date": "2026-12-10",
+   "what": "The FDIC Board approved its final rule implementing the GENIUS Act for FDIC-supervised issuers (application procedures, reserves, two-business-day redemption, capital, custody). Reserve deposits are not insured to stablecoin holders on a pass-through basis. Effective 18 January 2027.",
+   "src": "FDIC press release, 10 Dec 2026",
+   "url": "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-12-10",
+   "what": "The FDIC published its finalised weekly and quarterly reporting forms for FDIC-supervised issuers; the weekly form starts with the 25 January 2027 report date and the quarterly form with 31 March 2027, subject to OMB approval.",
+   "src": "FDIC financial institution letter, 10 Dec 2026",
+   "url": "https://www.fdic.gov/news/financial-institution-letters/2026/genius-act-reporting-forms-and-instructions-fdic-supervised",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-10-23",
+   "what": "The OCC final rule appeared in the Federal Register (91 Fed. Reg. 67000, as cited by the FDIC).",
+   "src": "Federal Register, 23 Oct 2026",
+   "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-10-21",
+   "what": "OCC Bulletin 2026-51: the OCC will accept applications and waiver requests once OMB approves the application forms and will announce it by press release. Issuers must comply from 18 January 2027; the OCC generally expects to grant waivers from the prior-approval requirement to existing issuers with a substantially complete application pending.",
+   "src": "OCC Bulletin 2026-51",
+   "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-51.html",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-10-21",
+   "what": "The OCC issued its final rule implementing the GENIUS Act. The Act and the rule take effect 18 January 2027.",
+   "src": "OCC news release 2026-92",
+   "url": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-09-30",
+   "what": "Treasury issued an interim final rule on how the Stablecoin Certification Review Committee reviews state certifications.",
+   "src": "Federal Register, 30 Sep 2026",
+   "url": "https://www.federalregister.gov/documents/2026/09/30/2026-19966/forms-and-procedures-for-review-of-state-certifications-by-the-stablecoin-certification-review",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-09-29",
+   "what": "The Federal Reserve Board proposed rules implementing its GENIUS Act responsibilities.",
+   "src": "Federal Register, 29 Sep 2026",
+   "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19860/implementing-the-federal-reserve-boards-responsibilities-under-the-genius-act",
+   "checked": "2026-12-11"
+  }
+ ],
+ "european-union": [
+  {
+   "date": "2026-12-11",
+   "what": "No new official step found as of 11 Dec 2026. ESMA’s MiCA page lists no new opinion or statement on stablecoins after 8 Oct 2026; its interim register was last updated 10 Dec 2026.",
+   "src": "ESMA MiCA page",
+   "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-10-08",
+   "what": "ESMA published an opinion that crypto-asset service providers should provide no service on non-MiCA-compliant asset-referenced tokens and e-money tokens, with a three-month outer limit for remediation.",
+   "src": "ESMA opinion ESMA75-113276571-1742",
+   "url": "https://www.esma.europa.eu/sites/default/files/2026-10/ESMA75-113276571-1742_Opinion_on_the_provision_of_crypto_asset_services_in_relation_to_non-MiCA-compliant_asset-referenced_tokens_and_e-money_tokens.pdf",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-05-20",
+   "what": "The European Commission launched public and targeted consultations for its MiCA review (both closed 31 Aug 2026).",
+   "src": "European Commission, Crypto-assets page",
+   "url": "https://finance.ec.europa.eu/digital-finance/crypto-assets_en",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2024-12-30",
+   "what": "MiCA applies in full, including the rules for crypto-asset service providers. The stablecoin rules (Titles III and IV) have applied since 30 June 2024.",
+   "src": "Regulation (EU) 2023/1114, Art. 149",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1114",
+   "checked": "2026-12-02"
+  }
+ ],
+ "hong-kong": [
+  {
+   "date": "2026-12-11",
+   "what": "The HKMA Register of Licensees under the Stablecoins Ordinance still lists two licensees, Anchorpoint Financial Limited (FRS01) and The Hongkong and Shanghai Banking Corporation Limited (FRS02), both effective 10 April 2026. Last revision date on the register: 23 April 2026. No new official step found as of 11 Dec 2026.",
+   "src": "HKMA register",
+   "url": "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-04-10",
+   "what": "The HKMA granted the first two stablecoin issuer licences.",
+   "src": "HKMA press release",
+   "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/04/20260410-4/",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2025-08-01",
+   "what": "The regime under the Stablecoins Ordinance (Cap. 656) began; issuing fiat-referenced stablecoins in Hong Kong needs a licence.",
+   "src": "HKMA, Regulatory Regime for Stablecoin Issuers",
+   "url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/",
+   "checked": "2026-12-02"
+  }
+ ],
+ "singapore": [
+  {
+   "date": "2026-12-11",
+   "what": "The MAS consultation page still shows consultation P015-2026 as closed, with no published response. No new official step found as of 11 Dec 2026.",
+   "src": "MAS consultation page",
+   "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-10-16",
+   "what": "Comments closed on consultation P015-2026.",
+   "src": "MAS consultation page",
+   "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-09-01",
+   "what": "MAS published draft amendments to the Payment Services Act 2019 to put its stablecoin framework into law, with new proposals on interest, stress tests, wind-down and co-issued stablecoins.",
+   "src": "MAS media release",
+   "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-consults-on-legislative-amendments-to-implement-stablecoin-regulatory-framework",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2023-08-15",
+   "what": "MAS finalised its stablecoin regulatory framework (not yet in legislation).",
+   "src": "MAS media release",
+   "url": "https://www.mas.gov.sg/news/media-releases/2023/mas-finalises-stablecoin-regulatory-framework",
+   "checked": "2026-12-02"
+  }
+ ],
+ "japan": [
+  {
+   "date": "2026-12-11",
+   "what": "No new official step found as of 11 Dec 2026. The FSA’s page for the 221st Diet session shows the Act as passed on 15 July 2026 and lists no Cabinet Order setting the start date.",
+   "src": "FSA, 221st Diet bills page",
+   "url": "https://www.fsa.go.jp/common/diet/221/index.html",
+   "checked": "2026-12-11"
+  },
+  {
+   "date": "2026-08-12",
+   "what": "Higher penalties for unregistered business and added investigation powers of the Securities and Exchange Surveillance Commission took effect.",
+   "src": "FSA notice, 29 Jul 2026",
+   "url": "https://www.fsa.go.jp/news/r8/shouken/20260729/20260729.html",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-07-23",
+   "what": "Act No. 64 of 2026 promulgated. Its main provisions start on a date set by Cabinet Order, no later than 22 July 2027.",
+   "src": "e-Gov Law Search, Financial Instruments and Exchange Act",
+   "url": "https://laws.e-gov.go.jp/law/323AC0000000025",
+   "checked": "2026-12-02"
+  },
+  {
+   "date": "2026-07-15",
+   "what": "The Diet passed the Act Partially Amending the Financial Instruments and Exchange Act and the Payment Services Act. Crypto trading rules move to the FIEA; stablecoins stay under the Payment Services Act.",
+   "src": "FSA, 221st Diet bills page",
+   "url": "https://www.fsa.go.jp/common/diet/221/index.html",
+   "checked": "2026-12-11"
+  }
+ ]
+}

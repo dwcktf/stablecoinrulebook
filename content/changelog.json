@@ -1,6 +1,13 @@
 {
  "korea": [
   {
+   "date": "2026-12-15",
+   "what": "The legislative-notice period for bill 2223314 (introduced by Rep. Yoo Dong-soo and 11 others, based on the FSC proposal) ended on 14 Dec 2026. The Assembly record still shows no decision date or result. Nothing has passed.",
+   "src": "National Assembly bill record 2223314",
+   "url": "https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B",
+   "checked": "2026-12-15"
+  },
+  {
    "date": "2026-12-11",
    "what": "The National Assembly record for bill 2223314 (introduced by Rep. Yoo Dong-soo and 11 others, based on the FSC proposal) shows the legislative-notice period (30 Nov to 14 Dec 2026) and no decision date or result. Nothing has passed.",
    "src": "National Assembly bill record 2223314",
@@ -30,6 +37,27 @@
   }
  ],
  "united-states": [
+  {
+   "date": "2026-12-14",
+   "what": "The OCC said it is now accepting applications and waiver requests under the GENIUS Act and published its licensing manual booklet for payment stablecoin issuers. It asked applicants seeking a waiver to file as soon as possible so it can act on waiver requests by 18 January 2027.",
+   "src": "OCC news release 2026-115 and Bulletin 2026-65, 14 Dec 2026",
+   "url": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html",
+   "checked": "2026-12-15"
+  },
+  {
+   "date": "2026-12-14",
+   "what": "The FDIC final rule implementing the GENIUS Act was published in the Federal Register (91 FR 82356). It is effective 18 January 2027.",
+   "src": "Federal Register, 14 Dec 2026",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured",
+   "checked": "2026-12-15"
+  },
+  {
+   "date": "2026-12-14",
+   "what": "The FDIC published a Federal Register notice inviting comment on its weekly and quarterly reporting forms and instructions for FDIC-supervised issuers (91 FR 82453). Comments are due 13 January 2027.",
+   "src": "Federal Register, 14 Dec 2026",
+   "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25362/reporting-forms-and-instructions-associated-with-requirements-and-standards-for-fdic-supervised",
+   "checked": "2026-12-15"
+  },
   {
    "date": "2026-12-10",
    "what": "The FDIC Board approved its final rule implementing the GENIUS Act for FDIC-supervised issuers (application procedures, reserves, two-business-day redemption, capital, custody). Reserve deposits are not insured to stablecoin holders on a pass-through basis. Effective 18 January 2027.",
@@ -82,6 +110,13 @@
  ],
  "european-union": [
   {
+   "date": "2026-12-15",
+   "what": "No new official step found as of 15 Dec 2026. ESMA's interim MiCA register was last updated 10 Dec 2026.",
+   "src": "ESMA MiCA page",
+   "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica",
+   "checked": "2026-12-15"
+  },
+  {
    "date": "2026-12-11",
    "what": "No new official step found as of 11 Dec 2026. ESMA’s MiCA page lists no new opinion or statement on stablecoins after 8 Oct 2026; its interim register was last updated 10 Dec 2026.",
    "src": "ESMA MiCA page",
@@ -112,6 +147,13 @@
  ],
  "hong-kong": [
   {
+   "date": "2026-12-15",
+   "what": "The HKMA Register of Licensees under the Stablecoins Ordinance still lists two licensees, Anchorpoint Financial Limited (FRS01) and The Hongkong and Shanghai Banking Corporation Limited (FRS02), both effective 10 April 2026. Last revision date on the register: 23 April 2026.",
+   "src": "HKMA register",
+   "url": "https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/",
+   "checked": "2026-12-15"
+  },
+  {
    "date": "2026-12-11",
    "what": "The HKMA Register of Licensees under the Stablecoins Ordinance still lists two licensees, Anchorpoint Financial Limited (FRS01) and The Hongkong and Shanghai Banking Corporation Limited (FRS02), both effective 10 April 2026. Last revision date on the register: 23 April 2026. No new official step found as of 11 Dec 2026.",
    "src": "HKMA register",
@@ -134,6 +176,13 @@
   }
  ],
  "singapore": [
+  {
+   "date": "2026-12-15",
+   "what": "The MAS consultation page still shows consultation P015-2026 as closed, with no published response.",
+   "src": "MAS consultation page",
+   "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation",
+   "checked": "2026-12-15"
+  },
   {
    "date": "2026-12-11",
    "what": "The MAS consultation page still shows consultation P015-2026 as closed, with no published response. No new official step found as of 11 Dec 2026.",
@@ -164,6 +213,13 @@
   }
  ],
  "japan": [
+  {
+   "date": "2026-12-15",
+   "what": "No new official step found as of 15 Dec 2026. The FSA's page for the 221st Diet session still shows the Act as passed on 15 July 2026.",
+   "src": "FSA, 221st Diet bills page",
+   "url": "https://www.fsa.go.jp/common/diet/221/index.html",
+   "checked": "2026-12-15"
+  },
   {
    "date": "2026-12-11",
    "what": "No new official step found as of 11 Dec 2026. The FSA’s page for the 221st Diet session shows the Act as passed on 15 July 2026 and lists no Cabinet Order setting the start date.",
